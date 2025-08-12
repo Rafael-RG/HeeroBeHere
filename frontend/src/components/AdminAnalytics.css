@@ -1,0 +1,517 @@
+.admin-analytics {
+  padding: 20px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.analytics-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e0e0e0;
+}
+
+.analytics-header h2 {
+  margin: 0;
+  color: #333;
+  font-size: 2rem;
+}
+
+.period-selector {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.period-selector label {
+  font-weight: 600;
+  color: #555;
+}
+
+.period-select {
+  padding: 8px 15px;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: white;
+  cursor: pointer;
+}
+
+.period-select:focus {
+  outline: none;
+  border-color: #0066cc;
+  box-shadow: 0 0 0 3px rgba(0, 102, 204, 0.1);
+}
+
+/* Revenue Overview */
+.revenue-overview {
+  margin-bottom: 40px;
+}
+
+.revenue-overview h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.revenue-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.revenue-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.revenue-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, #0066cc, #4d94ff);
+}
+
+.revenue-icon {
+  font-size: 2.5rem;
+  background: #f8f9fa;
+  padding: 20px;
+  border-radius: 50%;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.revenue-info h4 {
+  margin: 0;
+  font-size: 2rem;
+  color: #333;
+  font-weight: 700;
+}
+
+.revenue-info p {
+  margin: 8px 0;
+  color: #666;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.growth {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 8px;
+  border-radius: 12px;
+  display: inline-block;
+}
+
+.growth.positive {
+  background-color: #d4edda;
+  color: #155724;
+}
+
+.growth.negative {
+  background-color: #f8d7da;
+  color: #721c24;
+}
+
+/* Revenue Chart */
+.revenue-chart-section {
+  margin-bottom: 40px;
+}
+
+.revenue-chart-section h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.chart-container {
+  background: white;
+  border-radius: 12px;
+  padding: 30px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.chart-placeholder {
+  height: 300px;
+  position: relative;
+}
+
+.chart-bars {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  height: 250px;
+  padding: 0 20px;
+  gap: 15px;
+}
+
+.chart-bar {
+  flex: 1;
+  background: linear-gradient(to top, #0066cc, #4d94ff);
+  border-radius: 6px 6px 0 0;
+  position: relative;
+  min-height: 20px;
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.chart-bar:hover {
+  background: linear-gradient(to top, #0052a3, #3d7bd6);
+  transform: scale(1.05);
+}
+
+.bar-value {
+  position: absolute;
+  top: -25px;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 12px;
+  font-weight: 600;
+  color: #333;
+  white-space: nowrap;
+}
+
+.chart-labels {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 20px 0;
+  font-size: 12px;
+  color: #666;
+  font-weight: 600;
+}
+
+/* Customer Segments */
+.customer-segments {
+  margin-bottom: 40px;
+}
+
+.customer-segments h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.segments-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.segment-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+  transition: transform 0.2s ease;
+}
+
+.segment-card:hover {
+  transform: translateY(-3px);
+}
+
+.segment-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.segment-header h4 {
+  margin: 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.segment-icon {
+  font-size: 1.8rem;
+}
+
+.segment-stats {
+  margin-bottom: 15px;
+}
+
+.stat-number {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #0066cc;
+  line-height: 1;
+}
+
+.stat-percentage {
+  font-size: 14px;
+  color: #666;
+  font-weight: 600;
+}
+
+.segment-description {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+.segment-card.new {
+  border-left: 4px solid #28a745;
+}
+
+.segment-card.regular {
+  border-left: 4px solid #0066cc;
+}
+
+.segment-card.vip {
+  border-left: 4px solid #ffc107;
+}
+
+.segment-card.inactive {
+  border-left: 4px solid #6c757d;
+}
+
+/* Performance Metrics */
+.performance-metrics {
+  margin-bottom: 40px;
+}
+
+.performance-metrics h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.metric-card {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.metric-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
+}
+
+.metric-header h4 {
+  margin: 0;
+  color: #333;
+  font-size: 1rem;
+}
+
+.metric-trend {
+  font-size: 1.2rem;
+}
+
+.metric-trend.positive {
+  color: #28a745;
+}
+
+.metric-trend.negative {
+  color: #dc3545;
+}
+
+.metric-value {
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: #0066cc;
+  margin-bottom: 10px;
+}
+
+.metric-description {
+  font-size: 13px;
+  color: #666;
+  line-height: 1.4;
+}
+
+/* Top Services */
+.top-services {
+  margin-bottom: 40px;
+}
+
+.top-services h3 {
+  margin: 0 0 20px 0;
+  color: #333;
+  font-size: 1.4rem;
+}
+
+.services-list {
+  background: white;
+  border-radius: 12px;
+  padding: 25px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  border: 1px solid #e0e0e0;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 20px 0;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.service-item:last-child {
+  border-bottom: none;
+}
+
+.service-rank {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #f8f9fa;
+  font-weight: 700;
+  color: #0066cc;
+  font-size: 1.1rem;
+}
+
+.service-info {
+  flex: 1;
+}
+
+.service-info h4 {
+  margin: 0 0 8px 0;
+  color: #333;
+  font-size: 1.1rem;
+}
+
+.service-stats {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  font-size: 14px;
+}
+
+.service-stats span:first-child {
+  color: #666;
+}
+
+.service-stats span:nth-child(2) {
+  color: #28a745;
+  font-weight: 600;
+}
+
+/* Loading and Error States */
+.loading {
+  text-align: center;
+  padding: 60px 20px;
+  color: #666;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #0066cc;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin: 0 auto 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.error-message {
+  background-color: #f8d7da;
+  color: #721c24;
+  padding: 30px;
+  border-radius: 12px;
+  margin: 20px 0;
+  border: 1px solid #f5c6cb;
+  text-align: center;
+}
+
+.error-message h3 {
+  margin: 0 0 15px 0;
+  color: #721c24;
+}
+
+.error-message p {
+  margin: 0 0 20px 0;
+}
+
+.btn {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+}
+
+.btn-primary {
+  background-color: #0066cc;
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: #0052a3;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .analytics-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: stretch;
+  }
+  
+  .revenue-cards,
+  .segments-grid,
+  .metrics-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .revenue-card {
+    flex-direction: column;
+    text-align: center;
+    gap: 15px;
+  }
+  
+  .chart-bars {
+    padding: 0 10px;
+    gap: 8px;
+  }
+  
+  .service-item {
+    flex-direction: column;
+    text-align: center;
+    gap: 10px;
+  }
+  
+  .service-stats {
+    flex-direction: column;
+    gap: 5px;
+  }
+}

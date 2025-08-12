@@ -1,0 +1,14 @@
+{
+  "IsEncrypted": false,
+  "Values": {
+    "AzureWebJobsStorage": "UseDevelopmentStorage=true",
+    "FUNCTIONS_WORKER_RUNTIME": "dotnet-isolated",
+    "FUNCTIONS_INPROC_NET8_ENABLED": "1",
+    "ConnectionStrings:DefaultConnection": "Server=(localdb)\\mssqllocaldb;Database=HeeroBusinessApp;Trusted_Connection=true;MultipleActiveResultSets=true",
+    "SubscriptionService:FreeTrialDays": "7",
+    "SubscriptionService:PaymentGateway": "YourPaymentGatewayConfigHere"
+  },
+  "Host": {
+    "CORS": "http://localhost:3000,http://127.0.0.1:3000"
+  }
+}

@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test de Sesión</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+        }
+        button {
+            background: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .result {
+            background: #f8f9fa;
+            border: 1px solid #dee2e6;
+            border-radius: 5px;
+            padding: 15px;
+            margin: 10px 0;
+            white-space: pre-wrap;
+            font-family: monospace;
+        }
+        .success {
+            border-color: #28a745;
+            background-color: #d4edda;
+        }
+        .error {
+            border-color: #dc3545;
+            background-color: #f8d7da;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔧 Test de Sesión y Autenticación</h1>
+        
+        <div>
+            <button onclick="testLogin()">🔐 Test Login</button>
+            <button onclick="checkSession()">👤 Verificar Sesión</button>
+            <button onclick="testAppointments()">📅 Test Citas</button>
+            <button onclick="clearSession()">🗑️ Limpiar Sesión</button>
+        </div>
+        
+        <div id="results"></div>
+    </div>
+
+    <script>
+        function addResult(content, isError = false) {
+            const resultsDiv = document.getElementById('results');
+            const resultDiv = document.createElement('div');
+            resultDiv.className = `result ${isError ? 'error' : 'success'}`;
+            resultDiv.textContent = content;
+            resultsDiv.appendChild(resultDiv);
+        }
+
+        function clearResults() {
+            document.getElementById('results').innerHTML = '';
+        }
+
+        async function testLogin() {
+            clearResults();
+            addResult('🔧 Iniciando test de login...');
+            
+            try {
+                const response = await fetch('http://localhost:7071/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        email: "cliente@test.com",
+                        password: "cliente123"
+                    })
+                });
+
+                if (response.ok) {
+                    const loginData = await response.json();
+                    addResult('✅ Login exitoso: ' + JSON.stringify(loginData, null, 2));
+                    
+                    // Guardar en localStorage como lo hace la aplicación
+                    const userData = {
+                        id: loginData.User.Id,
+                        username: loginData.User.Name,
+                        email: loginData.User.Email,
+                        isAdmin: loginData.User.IsAdmin
+                    };
+                    
+                    localStorage.setItem('userSession', JSON.stringify(userData));
+                    localStorage.setItem('userToken', loginData.Token);
+                    
+                    addResult('💾 Datos guardados en localStorage');
+                } else {
+                    const errorText = await response.text();
+                    addResult('❌ Error en login: ' + errorText, true);
+                }
+            } catch (error) {
+                addResult('💥 Excepción: ' + error.message, true);
+            }
+        }
+
+        async function checkSession() {
+            clearResults();
+            addResult('🔧 Verificando sesión...');
+            
+            const storedUser = localStorage.getItem('userSession');
+            const storedToken = localStorage.getItem('userToken');
+            
+            addResult('📦 userSession: ' + (storedUser || 'No encontrado'));
+            addResult('🔑 userToken: ' + (storedToken ? storedToken.substring(0, 50) + '...' : 'No encontrado'));
+            
+            if (storedUser && storedToken) {
+                try {
+                    const response = await fetch('http://localhost:7071/api/auth/profile', {
+                        method: 'GET',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${storedToken}`
+                        }
+                    });
+                    
+                    if (response.ok) {
+                        const profileData = await response.json();
+                        addResult('✅ Perfil validado: ' + JSON.stringify(profileData, null, 2));
+                    } else {
+                        const errorText = await response.text();
+                        addResult('❌ Token inválido: ' + errorText, true);
+                    }
+                } catch (error) {
+                    addResult('💥 Error validando token: ' + error.message, true);
+                }
+            } else {
+                addResult('⚠️ No hay sesión guardada', true);
+            }
+        }
+
+        async function testAppointments() {
+            clearResults();
+            addResult('🔧 Probando obtener citas...');
+            
+            const storedUser = localStorage.getItem('userSession');
+            if (!storedUser) {
+                addResult('❌ No hay usuario en sesión', true);
+                return;
+            }
+            
+            const userData = JSON.parse(storedUser);
+            addResult('👤 Usuario: ' + userData.email + ' (ID: ' + userData.id + ')');
+            
+            try {
+                const response = await fetch(`http://localhost:7071/api/GetUserAppointments?userId=${userData.id}`, {
+                    method: 'GET',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    }
+                });
+
+                if (response.ok) {
+                    const appointmentsData = await response.json();
+                    addResult('✅ Citas obtenidas (' + appointmentsData.length + '): ' + JSON.stringify(appointmentsData, null, 2));
+                } else {
+                    const errorText = await response.text();
+                    addResult('❌ Error obteniendo citas: ' + errorText, true);
+                }
+            } catch (error) {
+                addResult('💥 Excepción: ' + error.message, true);
+            }
+        }
+
+        function clearSession() {
+            clearResults();
+            localStorage.removeItem('userSession');
+            localStorage.removeItem('userToken');
+            addResult('🗑️ Sesión limpiada');
+        }
+
+        // Verificar sesión al cargar la página
+        window.onload = function() {
+            addResult('🔧 Página cargada, verificando sesión...');
+            checkSession();
+        };
+    </script>
+</body>
+</html>

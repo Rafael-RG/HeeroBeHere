@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test SeedData</title>
+</head>
+<body>
+    <h1>Test SeedData Function</h1>
+    <button id="seedBtn">Ejecutar SeedData</button>
+    <button id="loginBtn">Test Login</button>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('seedBtn').onclick = async function() {
+            try {
+                const response = await fetch('http://localhost:7071/api/SeedData', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    }
+                });
+                const result = await response.text();
+                document.getElementById('result').innerHTML = '<h3>SeedData Result:</h3><pre>' + result + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = '<h3>Error:</h3><pre>' + error.message + '</pre>';
+            }
+        };
+
+        document.getElementById('loginBtn').onclick = async function() {
+            try {
+                const response = await fetch('http://localhost:7071/api/auth/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: 'admin@heero.com',
+                        password: 'admin123'
+                    })
+                });
+                const result = await response.text();
+                document.getElementById('result').innerHTML = '<h3>Login Result:</h3><pre>' + result + '</pre>';
+            } catch (error) {
+                document.getElementById('result').innerHTML = '<h3>Error:</h3><pre>' + error.message + '</pre>';
+            }
+        };
+    </script>
+</body>
+</html>
